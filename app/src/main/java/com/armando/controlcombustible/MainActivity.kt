@@ -84,7 +84,7 @@ class MainActivity:Activity(),LocationListener{
  }
  fun caja(vararg vistas:android.view.View):LinearLayout{val l=LinearLayout(this);l.orientation=LinearLayout.VERTICAL;l.setPadding(30,10,30,10);vistas.forEach{l.addView(it)};return l}
  fun carga(){
-  val precio=campo("Precio Bs/L",prefs.getString("precio","3.74"))
+  val precio=campo("Precio Bs/L",prefs.getString("precio","3.74") ?: "3.74")
   val total=campo("Total pagado Bs")
   val litros=TextView(this);litros.textSize=34f;litros.gravity=Gravity.CENTER;litros.text="= 0.00 L"
   fun calc(){val p=precio.text.toString().toDoubleOrNull()?:0.0;val t=total.text.toString().toDoubleOrNull()?:0.0
